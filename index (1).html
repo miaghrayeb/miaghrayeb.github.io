@@ -1,0 +1,925 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mia Ghrayeb — Portfolio</title>
+<meta name="description" content="Mia Ghrayeb — Master of Management in Analytics candidate at McGill University. Analytics projects in retail, fraud detection and public safety, built for strategy consulting and business analytics roles.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #fbfaf8;
+    --surface: #ffffff;
+    --ink: #1b1b1a;
+    --ink-soft: #4a4a47;
+    --muted: #8a8883;
+    --line: #e7e4de;
+    --accent: #2f4a3e;
+    --accent-soft: #eef2ec;
+    --gold: #8a6a2f;
+    --gold-soft: #f6efe1;
+    --shadow: 0 1px 2px rgba(20, 20, 15, 0.04), 0 8px 24px rgba(20, 20, 15, 0.05);
+    --radius: 14px;
+    --maxw: 920px;
+  }
+
+  * { box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1, h2, h3 {
+    font-family: 'Fraunces', Georgia, serif;
+    font-weight: 600;
+    color: var(--ink);
+    margin: 0;
+  }
+
+  a { color: inherit; }
+
+  .wrap {
+    max-width: var(--maxw);
+    margin: 0 auto;
+    padding: 0 28px;
+  }
+
+  /* Top nav */
+  nav.top {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: rgba(251, 250, 248, 0.92);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--line);
+  }
+
+  nav.top .wrap {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 56px;
+  }
+
+  nav.top .brand {
+    font-family: 'Fraunces', serif;
+    font-weight: 600;
+    text-decoration: none;
+    font-size: 17px;
+  }
+
+  nav.top ul {
+    display: flex;
+    gap: 22px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    font-size: 13.5px;
+    font-weight: 500;
+  }
+
+  nav.top ul a {
+    text-decoration: none;
+    color: var(--ink-soft);
+  }
+
+  nav.top ul a:hover { color: var(--accent); }
+
+  /* Header / Hero */
+  header.hero {
+    padding: 80px 0 64px;
+    text-align: center;
+    border-bottom: 1px solid var(--line);
+    background:
+      radial-gradient(60% 90% at 50% 0%, var(--accent-soft) 0%, transparent 70%);
+  }
+
+  .avatar {
+    width: 96px;
+    height: 96px;
+    margin: 0 auto 28px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--accent) 0%, #4a7060 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    font-family: 'Fraunces', serif;
+    font-size: 34px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    box-shadow: var(--shadow);
+  }
+
+  header.hero h1 {
+    font-size: clamp(32px, 5vw, 44px);
+    letter-spacing: -0.5px;
+  }
+
+  .role {
+    margin-top: 12px;
+    font-size: 17px;
+    color: var(--ink-soft);
+    font-weight: 500;
+  }
+
+  .pitch {
+    margin: 18px auto 0;
+    max-width: 58ch;
+    font-size: 16px;
+    color: var(--ink-soft);
+  }
+
+  .tagline {
+    margin-top: 16px;
+    font-size: 13px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .tagline span::after {
+    content: '\2022';
+    margin: 0 10px;
+    color: var(--line);
+  }
+
+  .tagline span:last-child::after { content: ''; }
+
+  .btn-row {
+    margin-top: 32px;
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 11px 22px;
+    border-radius: 999px;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: transform 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
+    border: 1px solid transparent;
+  }
+
+  .btn-primary {
+    background: var(--accent);
+    color: #fff;
+    box-shadow: var(--shadow);
+  }
+
+  .btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 24px rgba(47, 74, 62, 0.28);
+  }
+
+  .btn-ghost {
+    background: var(--surface);
+    color: var(--ink);
+    border-color: var(--line);
+  }
+
+  .btn-ghost:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+    transform: translateY(-2px);
+  }
+
+  /* Highlights strip */
+  .highlights {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+    margin-top: 44px;
+    text-align: left;
+  }
+
+  .highlight {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 16px 18px;
+  }
+
+  .highlight .big {
+    font-family: 'Fraunces', serif;
+    font-size: 24px;
+    font-weight: 600;
+    color: var(--accent);
+    line-height: 1.2;
+  }
+
+  .highlight .small {
+    font-size: 13px;
+    color: var(--ink-soft);
+    margin-top: 4px;
+  }
+
+  /* Sections */
+  section {
+    padding: 64px 0;
+    border-bottom: 1px solid var(--line);
+    scroll-margin-top: 56px;
+  }
+
+  section:last-of-type { border-bottom: none; }
+
+  .section-head {
+    display: flex;
+    align-items: baseline;
+    gap: 14px;
+    margin-bottom: 12px;
+  }
+
+  .section-head .num {
+    font-family: 'Fraunces', serif;
+    font-size: 14px;
+    color: var(--muted);
+  }
+
+  .section-head h2 {
+    font-size: 24px;
+    letter-spacing: -0.3px;
+  }
+
+  .section-intro {
+    font-size: 15px;
+    color: var(--ink-soft);
+    max-width: 68ch;
+    margin: 0 0 32px;
+  }
+
+  .about-text {
+    font-size: 16.5px;
+    color: var(--ink-soft);
+    max-width: 68ch;
+    margin-top: 20px;
+  }
+
+  .about-text p { margin: 0; }
+  .about-text p + p { margin-top: 16px; }
+
+  /* Projects */
+  .project-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+  }
+
+  .project {
+    display: flex;
+    flex-direction: column;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 24px;
+    transition: box-shadow 0.18s ease, transform 0.18s ease, border-color 0.18s ease;
+  }
+
+  .project:hover {
+    box-shadow: var(--shadow);
+    transform: translateY(-2px);
+    border-color: #d9d4cb;
+  }
+
+  .project.featured {
+    grid-column: 1 / -1;
+    border-color: #cfdcd2;
+    background: linear-gradient(180deg, var(--accent-soft) 0%, var(--surface) 55%);
+  }
+
+  .project.wide { grid-column: 1 / -1; }
+
+  .project-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+    font-size: 11.5px;
+    font-weight: 600;
+    letter-spacing: 0.6px;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .badge {
+    padding: 3px 9px;
+    border-radius: 999px;
+    background: var(--accent-soft);
+    color: var(--accent);
+  }
+
+  .badge.award {
+    background: var(--gold-soft);
+    color: var(--gold);
+  }
+
+  .project h3 {
+    font-size: 20px;
+    margin-top: 12px;
+    letter-spacing: -0.2px;
+    line-height: 1.3;
+  }
+
+  .project .problem {
+    font-size: 14.5px;
+    color: var(--ink-soft);
+    margin: 8px 0 0;
+  }
+
+  .project dl {
+    margin: 14px 0 0;
+    font-size: 14px;
+    color: var(--ink-soft);
+  }
+
+  .project dt {
+    font-weight: 600;
+    color: var(--ink);
+    font-size: 12px;
+    letter-spacing: 0.6px;
+    text-transform: uppercase;
+    margin-top: 10px;
+  }
+
+  .project dd { margin: 2px 0 0; }
+
+  .result {
+    margin-top: 4px;
+    padding: 10px 14px;
+    border-left: 3px solid var(--accent);
+    background: var(--bg);
+    border-radius: 0 8px 8px 0;
+    font-size: 14px;
+    color: var(--ink);
+  }
+
+  .result strong { color: var(--accent); }
+
+  .tools {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 16px;
+  }
+
+  .tool {
+    font-size: 12px;
+    padding: 3px 10px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    color: var(--ink-soft);
+    background: var(--surface);
+  }
+
+  .project-link {
+    margin-top: auto;
+    padding-top: 18px;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--accent);
+    text-decoration: none;
+  }
+
+  .project-link:hover { text-decoration: underline; }
+
+  .project-link.muted {
+    color: var(--muted);
+    font-weight: 500;
+  }
+
+  /* Skills */
+  .skill-groups {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+  }
+
+  .skill-group h3 {
+    font-family: 'Inter', sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 12px;
+  }
+
+  .skills-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .skill-pill {
+    padding: 7px 14px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--ink-soft);
+  }
+
+  /* Experience / Leadership */
+  .entry-list {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .entry {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2px;
+    padding: 20px 24px;
+    border-radius: var(--radius);
+    transition: background 0.18s ease;
+  }
+
+  .entry:hover {
+    background: var(--surface);
+    box-shadow: var(--shadow);
+  }
+
+  .entry-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  .entry-role {
+    font-size: 16.5px;
+    font-weight: 600;
+    color: var(--ink);
+  }
+
+  .entry-org {
+    font-size: 15px;
+    color: var(--accent);
+    font-weight: 500;
+  }
+
+  .entry-meta {
+    font-size: 13px;
+    color: var(--muted);
+    white-space: nowrap;
+  }
+
+  .entry-desc {
+    font-size: 14.5px;
+    color: var(--ink-soft);
+    margin: 6px 0 0;
+    max-width: 70ch;
+  }
+
+  /* Education */
+  .edu-entry {
+    padding: 20px 24px;
+    border-radius: var(--radius);
+    transition: background 0.18s ease;
+  }
+
+  .edu-entry:hover {
+    background: var(--surface);
+    box-shadow: var(--shadow);
+  }
+
+  .edu-entry + .edu-entry { margin-top: 4px; }
+
+  .edu-degree {
+    font-size: 16.5px;
+    font-weight: 600;
+  }
+
+  .edu-school {
+    font-size: 14.5px;
+    color: var(--ink-soft);
+    margin-top: 2px;
+  }
+
+  .edu-status {
+    display: inline-block;
+    margin-top: 8px;
+    margin-right: 6px;
+    font-size: 11.5px;
+    font-weight: 600;
+    letter-spacing: 0.6px;
+    text-transform: uppercase;
+    color: var(--accent);
+    background: var(--accent-soft);
+    padding: 4px 10px;
+    border-radius: 999px;
+  }
+
+  .edu-status.award {
+    color: var(--gold);
+    background: var(--gold-soft);
+  }
+
+  /* Footer */
+  footer {
+    padding: 56px 0 64px;
+    text-align: center;
+    border-top: 1px solid var(--line);
+  }
+
+  footer h2 { font-size: 24px; }
+
+  footer .lead {
+    margin: 10px auto 0;
+    color: var(--ink-soft);
+    font-size: 15px;
+    max-width: 52ch;
+  }
+
+  footer .btn-row { margin-top: 24px; }
+
+  footer .footnote {
+    margin-top: 28px;
+    font-size: 13px;
+    color: var(--muted);
+  }
+
+  @media (max-width: 760px) {
+    .project-grid, .skill-groups, .highlights { grid-template-columns: 1fr; }
+    nav.top ul { gap: 14px; }
+    nav.top ul li.hide-sm { display: none; }
+  }
+
+  @media (max-width: 600px) {
+    header.hero { padding: 56px 0 48px; }
+    .wrap { padding: 0 20px; }
+    section { padding: 48px 0; }
+    .entry-top { flex-direction: column; align-items: flex-start; gap: 2px; }
+    .project { padding: 20px; }
+  }
+</style>
+</head>
+<body>
+
+<nav class="top" aria-label="Main">
+  <div class="wrap">
+    <a class="brand" href="#">Mia Ghrayeb</a>
+    <ul>
+      <li><a href="#projects">Projects</a></li>
+      <li class="hide-sm"><a href="#skills">Skills</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li class="hide-sm"><a href="#education">Education</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="avatar">MG</div>
+    <h1>Mia Ghrayeb</h1>
+    <p class="role">Master of Management in Analytics (MMA) Candidate at McGill University</p>
+    <p class="pitch">I turn data into business decisions: sizing the opportunity, building the case and presenting a recommendation leaders can act on.</p>
+    <p class="tagline"><span>Strategy</span><span>Business Analytics</span><span>Consulting</span></p>
+    <div class="btn-row">
+      <a class="btn btn-primary" href="#projects">View Projects</a>
+      <a class="btn btn-ghost" href="https://www.linkedin.com/in/mia-ghrayeb" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn btn-ghost" href="https://github.com/miaghrayeb" target="_blank" rel="noopener">GitHub</a>
+    </div>
+
+    <div class="highlights">
+      <div class="highlight">
+        <div class="big">1st place</div>
+        <div class="small">ALDO Group Retail Gen AI Hackathon, with a $1.3M–$2.17M annual business case</div>
+      </div>
+      <div class="highlight">
+        <div class="big">5-person team</div>
+        <div class="small">Leading a 1,000-hour analytics consulting engagement with Canadian Tire</div>
+      </div>
+      <div class="highlight">
+        <div class="big">6 projects</div>
+        <div class="small">In retail, fraud detection and public safety, from analysis to recommendation</div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section id="about">
+    <div class="section-head">
+      <span class="num">01</span>
+      <h2>About Me</h2>
+    </div>
+    <div class="about-text">
+      <p>I am a Master of Management in Analytics candidate at McGill University, with an academic background in international development, political science, and education. My professional interests lie at the intersection of business strategy, data analytics, and technology, with a particular focus on leveraging data to inform strategic decision-making and address complex business challenges.</p>
+      <p>My experience includes developing AI-driven solutions to address fit-related returns at ALDO and working on product recommendation strategies for Canadian Tire. Additionally, my previous legal internships in Dubai and three years of involvement in mock trial and moot court have strengthened my critical thinking, structured problem-solving, and communication skills.</p>
+      <p>I am interested in pursuing opportunities in <strong>strategy consulting and business analytics</strong>, where I can combine my interdisciplinary background with my technical and analytical capabilities to deliver meaningful business outcomes.</p>
+      <p>Outside of my academic and professional pursuits, I am an opera vocalist and musical theatre performer. I am fluent in English and Arabic and continue to develop my proficiency in French.</p>
+    </div>
+  </section>
+
+  <section id="projects">
+    <div class="section-head">
+      <span class="num">02</span>
+      <h2>Projects</h2>
+    </div>
+    <p class="section-intro">Team projects from the McGill MMA and industry competitions. Each card says what I did on the team.</p>
+
+    <div class="project-grid">
+
+      <article class="project featured">
+        <div class="project-meta">
+          <span class="badge award">1st place</span>
+          <span>ALDO Group Retail GenAI Hackathon · Fall 2026</span>
+        </div>
+        <h3>ALDO FIT — Agentic AI for Footwear Fit Optimization</h3>
+        <p class="problem">Developed an agentic AI recommendation system leveraging AWS Bedrock to generate personalized, SKU-level footwear sizing recommendations. The solution integrates historical return and exchange data, customer fit profiles, and product attributes through a tool-based orchestration framework. Deterministic guardrails, confidence scoring, explainable recommendations, and product-quality detection support responsible AI implementation.</p>
+        <dl>
+          <dt>My role</dt>
+          <dd>UX and pitch lead, responsible for exploratory return-data analysis, financial impact modelling, and translating analytical findings into product requirements. Developed the business case and presented a four-phase AWS implementation and pilot roadmap.</dd>
+          <dt>Key results</dt>
+        </dl>
+        <p class="result">Analyzed <strong>141,000 returns</strong> representing $10.5M in refunds, identifying 85% as fit-related. Scenario analysis estimated <strong>$1.3M–$2.17M in annual savings</strong> through a 15–25% reduction in fit-related returns.</p>
+        <div class="tools">
+          <span class="tool">Python</span><span class="tool">AWS Bedrock</span><span class="tool">Claude</span><span class="tool">Agentic AI</span><span class="tool">Flask</span><span class="tool">Explainable AI</span><span class="tool">AI Guardrails</span><span class="tool">Financial Modelling</span>
+        </div>
+        <a class="project-link" href="https://github.com/miaghrayeb/Ascent" target="_blank" rel="noopener">View repository →</a>
+      </article>
+
+      <article class="project wide">
+        <div class="project-meta">
+          <span class="badge">Consulting</span>
+          <span>Analytics Consulting Engagement · Oct 2026 – May 2027</span>
+        </div>
+        <h3>Canadian Tire — Context-Aware Recommendation Systems</h3>
+        <p class="problem">Designing an occasion-aware recommendation framework for e-commerce product carousels, leveraging transactional behaviour, product relationships, and contextual signals to improve recommendation relevance. The engagement explores complementary and substitute product recommendations, with an experimental evaluation framework designed to quantify incremental commercial impact through live A/B testing.</p>
+        <dl>
+          <dt>My role</dt>
+          <dd>Team Leader and Solutions Architect for a five-person analytics consulting team. Responsible for technical solution scoping, analytical methodology development, data requirements, project governance, and client stakeholder management. Authored the Statement of Work and oversee technical deliverables and milestone execution.</dd>
+          <dt>Target outcome</dt>
+        </dl>
+        <p class="result">Achieve a <strong>10% relative uplift</strong> in carousel-attributed revenue, subject to experimental validation.</p>
+        <div class="tools">
+          <span class="tool">Recommendation Systems</span><span class="tool">Python</span><span class="tool">SQL</span><span class="tool">Snowflake</span><span class="tool">Statistical Modelling</span><span class="tool">A/B Testing</span><span class="tool">Solution Architecture</span><span class="tool">Experimental Design</span>
+        </div>
+        <span class="project-link muted">In progress · Confidential client engagement</span>
+      </article>
+
+      <article class="project">
+        <div class="project-meta">
+          <span class="badge">Retail</span>
+          <span>McGill University · Machine Learning Project · Fall 2026</span>
+        </div>
+        <h3>ReturnGuard — Cost-Sensitive Predictive Analytics for E-Commerce Returns</h3>
+        <p class="problem">Developed a machine learning proof of concept for predicting e-commerce return probabilities using 2.8 million ASOS transactions. The methodology incorporates temporal feature engineering, historical customer behaviour, product-level attributes, and data leakage prevention to simulate a realistic checkout-time prediction environment. A cost-sensitive decision framework evaluates interventions based on expected economic value rather than classification accuracy alone.</p>
+        <dl>
+          <dt>My role</dt>
+          <dd>Initiated the project, identified the ASOS GraphReturns dataset, and formulated the analytical problem. Developed the business case and economic decision framework, connecting predicted return probabilities with intervention costs and potential financial benefits.</dd>
+          <dt>Key results</dt>
+        </dl>
+        <p class="result">Preliminary logistic regression results demonstrated strong risk discrimination, with an observed return rate of <strong>78%</strong> in the highest-risk decile, compared with <strong>24%</strong> in the lowest-risk decile.</p>
+        <div class="tools">
+          <span class="tool">Python</span><span class="tool">Scikit-learn</span><span class="tool">Logistic Regression</span><span class="tool">Feature Engineering</span><span class="tool">Predictive Analytics</span><span class="tool">Data Leakage Prevention</span><span class="tool">Cost-Sensitive Learning</span><span class="tool">Risk Segmentation</span>
+        </div>
+        <a class="project-link" href="https://github.com/miaghrayeb/ReturnGuard-POC" target="_blank" rel="noopener">View repository →</a>
+      </article>
+
+      <article class="project">
+        <div class="project-meta">
+          <span class="badge">Trust &amp; safety</span>
+          <span>McGill University · Text Analytics and NLP · Fall 2026</span>
+        </div>
+        <h3>Fraudulent Job Posting Detection — NLP and Network Analytics</h3>
+        <p class="problem">Developed a fraud detection framework combining natural language processing, supervised classification, and network analytics across 17,880 job postings. The methodology integrates TF-IDF text vectorization, metadata-based features, logistic regression, and non-negative matrix factorization (NMF) for unsupervised topic discovery. Group-aware validation accounts for recurring fraud networks, mitigating data leakage and evaluating generalization to previously unseen scam operations.</p>
+        <dl>
+          <dt>My role</dt>
+          <dd>Interpreted topic modelling, fraud-network analysis, and risk-scoring outputs to develop an operational fraud detection strategy. Formulated managerial recommendations connecting model performance, moderation capacity, and risk-based intervention thresholds.</dd>
+          <dt>Key results</dt>
+        </dl>
+        <p class="result">Reviewing the <strong>5% highest-risk</strong> postings captures approximately <strong>two-thirds</strong> of fraudulent listings. Network analysis identified 73 recurring scam rings responsible for 67% of observed fraud.</p>
+        <div class="tools">
+          <span class="tool">Python</span><span class="tool">NLP</span><span class="tool">TF-IDF</span><span class="tool">Logistic Regression</span><span class="tool">Random Forest</span><span class="tool">NMF</span><span class="tool">Network Analysis</span><span class="tool">Group-Aware Validation</span><span class="tool">Risk Scoring</span>
+        </div>
+        <a class="project-link" href="https://github.com/miaghrayeb/fraud-job-postings-detection" target="_blank" rel="noopener">View repository →</a>
+      </article>
+
+      <article class="project">
+        <div class="project-meta">
+          <span class="badge">Public safety</span>
+          <span>McGill University · INSY 674 · Fall 2026</span>
+        </div>
+        <h3>Montréal Crime Analytics — Bayesian Inference and Predictive Modelling</h3>
+        <p class="problem">Developed a statistical and machine learning framework to quantify Halloween-related changes in urban crime using approximately 363,000 police incident reports. Compared logistic regression, Bayesian negative binomial regression, random forest, and neural network architectures. The methodology incorporates temporal feature engineering, sliding-window cross-validation, hyperparameter optimization, ensemble learning, and district-level risk forecasting.</p>
+        <dl>
+          <dt>My role</dt>
+          <dd>Synthesized model evaluation results, Bayesian effect estimates, and spatial crime patterns into an actionable resource-allocation strategy. Communicated model performance, methodological limitations, and operational implications through the final analytical presentation.</dd>
+          <dt>Key results</dt>
+        </dl>
+        <p class="result">Identified changes in crime <strong>composition</strong> rather than aggregate crime volume, with estimated increases of <strong>25% in robbery</strong> and <strong>22% in mischief</strong> around Halloween.</p>
+        <div class="tools">
+          <span class="tool">Python</span><span class="tool">PyMC</span><span class="tool">Bayesian Inference</span><span class="tool">Logistic Regression</span><span class="tool">Random Forest</span><span class="tool">Neural Networks</span><span class="tool">Ensemble Learning</span><span class="tool">Time-Series Validation</span><span class="tool">Geospatial Analytics</span>
+        </div>
+        <a class="project-link" href="https://github.com/miaghrayeb/INSY-674-076-Final-Project" target="_blank" rel="noopener">View repository →</a>
+      </article>
+
+      <article class="project">
+        <div class="project-meta">
+          <span class="badge">MLOps</span>
+          <span>McGill University · INSY 684 · Fall 2026</span>
+        </div>
+        <h3>Montréal Crime Forecasting — End-to-End MLOps Architecture</h3>
+        <p class="problem">Developed an end-to-end, containerized machine learning architecture for forecasting daily crime volumes. The system integrates random forest and gradient boosting regression, automated training orchestration through Prefect, MLflow experiment tracking and model registration, REST API deployment, and continuous drift monitoring. GitHub Actions supports CI/CD automation, while Prometheus and Grafana provide system observability.</p>
+        <dl>
+          <dt>My role</dt>
+          <dd>Designed and implemented the FastAPI model-serving layer, including RESTful prediction endpoints, input validation, integration with the MLflow model registry, dynamic model reloading following retraining, and automated integration testing. Ensured interoperability between the inference service and the broader containerized MLOps architecture.</dd>
+          <dt>Key results</dt>
+        </dl>
+        <p class="result">Delivered a functional model-serving API within an automated machine learning lifecycle supporting drift-triggered retraining, model version management, and continuous performance monitoring.</p>
+        <div class="tools">
+          <span class="tool">Python</span><span class="tool">FastAPI</span><span class="tool">MLflow</span><span class="tool">Prefect</span><span class="tool">Docker</span><span class="tool">PostgreSQL</span><span class="tool">Evidently AI</span><span class="tool">Prometheus</span><span class="tool">Grafana</span><span class="tool">GitHub Actions</span><span class="tool">CI/CD</span><span class="tool">Pytest</span><span class="tool">Scikit-learn</span>
+        </div>
+        <a class="project-link" href="https://github.com/miaghrayeb/insy684-final-project" target="_blank" rel="noopener">View repository →</a>
+      </article>
+
+    </div>
+
+  </section>
+
+  <section id="skills">
+    <div class="section-head">
+      <span class="num">03</span>
+      <h2>Skills</h2>
+    </div>
+    <div class="skill-groups" style="margin-top: 20px;">
+      <div class="skill-group">
+        <h3>Analytics &amp; modeling</h3>
+        <div class="skills-grid">
+          <span class="skill-pill">Regression</span>
+          <span class="skill-pill">Classification</span>
+          <span class="skill-pill">Clustering</span>
+          <span class="skill-pill">Decision trees</span>
+          <span class="skill-pill">A/B testing</span>
+          <span class="skill-pill">ANOVA / t-tests</span>
+          <span class="skill-pill">Attribution</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <h3>Tools</h3>
+        <div class="skills-grid">
+          <span class="skill-pill">Python</span>
+          <span class="skill-pill">SQL</span>
+          <span class="skill-pill">Excel</span>
+          <span class="skill-pill">Power BI</span>
+          <span class="skill-pill">Tableau</span>
+          <span class="skill-pill">Neo4j</span>
+          <span class="skill-pill">AWS</span>
+          <span class="skill-pill">Oracle ERP</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <h3>Consulting</h3>
+        <div class="skills-grid">
+          <span class="skill-pill">Business cases</span>
+          <span class="skill-pill">Data-driven strategy</span>
+          <span class="skill-pill">Process improvement</span>
+          <span class="skill-pill">Client management</span>
+          <span class="skill-pill">Executive presentations</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="experience">
+    <div class="section-head">
+      <span class="num">04</span>
+      <h2>Experience</h2>
+    </div>
+    <div class="entry-list" style="margin-top: 20px;">
+      <div class="entry">
+        <div class="entry-top">
+          <span class="entry-role">Impact Investing Team Member</span>
+          <span class="entry-meta">Oct 2026 – Apr 2027</span>
+        </div>
+        <span class="entry-org">Turner MIINT (MBA Impact Investing Network &amp; Training) · Montréal</span>
+        <p class="entry-desc">Screening 5+ impact ventures through financial analysis and due diligence to recommend an investment that balances financial return and social impact.</p>
+      </div>
+      <div class="entry">
+        <div class="entry-top">
+          <span class="entry-role">Arbitration Legal Intern</span>
+          <span class="entry-meta">Jul – Aug 2025</span>
+        </div>
+        <span class="entry-org">Hourani &amp; Partners · Dubai</span>
+        <p class="entry-desc">Analyzed UAE and Saudi regulations; counsel adopted my recommendations across 5 arbitration matters. Indexed 100+ case documents, cutting retrieval time by an estimated 20–30%.</p>
+      </div>
+      <div class="entry">
+        <div class="entry-top">
+          <span class="entry-role">Legal Intern, Research &amp; Operations Support</span>
+          <span class="entry-meta">Jun – Jul 2025</span>
+        </div>
+        <span class="entry-org">Kanaan Advocates &amp; Legal Consultants · Dubai</span>
+        <p class="entry-desc">Consolidated research across about 8 matters, reducing senior counsel review time by an estimated 15–20%. Drafted 15+ client-ready memos, agreements and contracts.</p>
+      </div>
+      <div class="entry">
+        <div class="entry-top">
+          <span class="entry-role">Corporate Relations Intern</span>
+          <span class="entry-meta">Jun – Aug 2024</span>
+        </div>
+        <span class="entry-org">American University of Sharjah · Sharjah</span>
+        <p class="entry-desc">Standardized an activation agreement, cutting negotiation time by about 20–25%. Aligned 5+ departments on partnership requirements.</p>
+      </div>
+      <div class="entry">
+        <div class="entry-top">
+          <span class="entry-role">Step In, Step Up Program / Summer Academy</span>
+        </div>
+        <span class="entry-org">Morgan Stanley</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="leadership">
+    <div class="section-head">
+      <span class="num">05</span>
+      <h2>Leadership &amp; Activities</h2>
+    </div>
+    <div class="entry-list" style="margin-top: 20px;">
+      <div class="entry">
+        <div class="entry-top">
+          <span class="entry-role">VP Events · Former VP Mentorship</span>
+          <span class="entry-meta">Jun 2024 – Jun 2026</span>
+        </div>
+        <span class="entry-org">McGill Women in Leadership</span>
+        <p class="entry-desc">Led a mentorship program connecting 50+ students with industry professionals, raising student engagement by 25%. Chaired 10+ events, including the Trailblazers Case Competition.</p>
+      </div>
+      <div class="entry">
+        <div class="entry-top">
+          <span class="entry-role">VP Internal / Secretary</span>
+        </div>
+        <span class="entry-org">Savoy Society</span>
+        <p class="entry-desc">Coordination, communication and organization for McGill's university theatre society.</p>
+      </div>
+      <div class="entry">
+        <div class="entry-top">
+          <span class="entry-role">Mock Trial &amp; Moot Court Competitor</span>
+          <span class="entry-meta">3 years</span>
+        </div>
+        <span class="entry-org">McGill</span>
+        <p class="entry-desc">Case analysis, structured argument and oral advocacy. 3rd place at the University of Toronto Mock Trial Competition.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="education">
+    <div class="section-head">
+      <span class="num">06</span>
+      <h2>Education</h2>
+    </div>
+    <div class="entry-list" style="margin-top: 20px;">
+      <div class="edu-entry">
+        <div class="entry-top">
+          <div class="edu-degree">Master of Management in Analytics (MMA)</div>
+          <span class="entry-meta">Jul 2026 – Aug 2027</span>
+        </div>
+        <div class="edu-school">McGill University, Desautels Faculty of Management</div>
+        <span class="edu-status">In progress</span><span class="edu-status award">Entrance Scholarship</span>
+      </div>
+      <div class="edu-entry">
+        <div class="entry-top">
+          <div class="edu-degree">B.A. International Development Studies</div>
+          <span class="entry-meta">Sep 2023 – Jun 2026</span>
+        </div>
+        <div class="edu-school">Minors in Political Science and Education · McGill University</div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer id="contact">
+  <div class="wrap">
+    <h2>Let's talk</h2>
+    <p class="lead">I'm looking for roles in strategy consulting and business analytics. I'd be glad to walk you through any of these projects.</p>
+    <div class="btn-row">
+      <a class="btn btn-primary" href="mailto:mia.ghrayeb@mail.mcgill.ca">Email me</a>
+      <a class="btn btn-ghost" href="https://www.linkedin.com/in/mia-ghrayeb" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn btn-ghost" href="https://github.com/miaghrayeb" target="_blank" rel="noopener">GitHub</a>
+    </div>
+    <p class="footnote">Mia Ghrayeb &middot; Montréal &middot; McGill University</p>
+  </div>
+</footer>
+
+</body>
+</html>
